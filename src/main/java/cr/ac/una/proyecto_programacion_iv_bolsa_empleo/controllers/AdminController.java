@@ -20,6 +20,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/admin")
+//@SessionAttribute
 public class AdminController {
 
     @Autowired
