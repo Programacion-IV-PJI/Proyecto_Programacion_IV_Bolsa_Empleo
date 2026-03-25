@@ -42,7 +42,7 @@ public class Puesto {
     public boolean isPublica() { return publico; }
     public void setPublica(boolean publica) { this.publico = publica; }
 
-    public boolean isActiva() { return activo; }
+    public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
 
     public Empresa getEmpresa() { return empresa; }

@@ -13,7 +13,7 @@ public interface IPuestoRepository extends JpaRepository<Puesto, Long> {
     List<Puesto> findByActivoTrue();
     List<Puesto> findByEmpresa(Empresa empresa);
 
-    @Query("SELECT p FROM Puesto p JOIN p.caracteristicas r WHERE r.caracteristica.id IN :ids AND p.publico = true AND p.activo = true GROUP BY p HAVING COUNT(DISTINCT r.id) >= :total")
+    @Query("SELECT p FROM Puesto p JOIN p.caracteristicas r WHERE r.caracteristica.id IN :ids AND p.publico = true AND p.activo = true GROUP BY p HAVING COUNT(DISTINCT r.id) >= 1")
     List<Puesto> findByCaracteristicas(@Param("ids") List<Long> ids, @Param("total") Long total);
 
     @Query("SELECT p FROM Puesto p WHERE MONTH(p.fechaCreacion) = :mes AND YEAR(p.fechaCreacion) = :anio")

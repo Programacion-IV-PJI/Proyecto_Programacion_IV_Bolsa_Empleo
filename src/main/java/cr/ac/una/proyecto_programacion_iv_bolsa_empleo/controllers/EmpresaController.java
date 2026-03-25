@@ -2,6 +2,7 @@ package cr.ac.una.proyecto_programacion_iv_bolsa_empleo.controllers;
 
 import cr.ac.una.proyecto_programacion_iv_bolsa_empleo.models.*;
 import cr.ac.una.proyecto_programacion_iv_bolsa_empleo.services.*;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -69,21 +70,22 @@ public class EmpresaController {
     public String guardarPuesto(@ModelAttribute Puesto puesto,
                                 HttpSession session,
                                 @RequestParam(required = false) List<Long> caracteristicaIds,
-                                @RequestParam(required = false) List<Integer> niveles) {
-        String redirect = verificarEmpresa(session);
-        if (redirect != null) return redirect;
+                                HttpServletRequest request) {
         Long id = (Long) session.getAttribute("id");
-        Empresa empresa = empresaService.obtenerPorId(id);
+        Empresa  empresa = empresaService.obtenerPorId(id);
+        String redirect = verificarEmpresa(session);
         puesto.setEmpresa(empresa);
         puesto.setActivo(true);
         puestoService.guardar(puesto);
 
         if (caracteristicaIds != null) {
-            for (int i = 0; i < caracteristicaIds.size(); i++) {
+            for (Long caracteristicaId : caracteristicaIds) {
+                String nivelStr = request.getParameter("nivel" + caracteristicaId);
+                int nivel = (nivelStr != null && !nivelStr.isEmpty()) ? Integer.parseInt(nivelStr) : 1;
                 RequisitoPuesto req = new RequisitoPuesto();
                 req.setPuesto(puesto);
-                req.setCaracteristica(caracteristicaService.obtenerPorId(caracteristicaIds.get(i)));
-                req.setNivelDeseado(niveles != null && i < niveles.size() ? niveles.get(i) : 1);
+                req.setCaracteristica(caracteristicaService.obtenerPorId(caracteristicaId));
+                req.setNivelDeseado(nivel);
                 requisitoPuestoService.guardar(req);
             }
         }
