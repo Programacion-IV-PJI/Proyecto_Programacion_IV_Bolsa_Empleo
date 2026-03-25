@@ -34,7 +34,13 @@ public class PublicController {
     private AdminService administradorService;
 
     @GetMapping("/")
-    public String index(Model model) {
+    public String index(HttpSession session, Model model) {
+        String rol = (String) session.getAttribute("rol");
+
+        if ("empresa".equals(rol)) return "redirect:/empresa/dashboard";
+        if ("oferente".equals(rol)) return "redirect:/oferente/dashboard";
+        if ("admin".equals(rol))    return "redirect:/admin/dashboard";
+
         model.addAttribute("puestos", puestoService.obtenerPublicos());
         return "publico/index";
     }
