@@ -9,38 +9,22 @@
     <hr class="divider">
 
     <div class="cards-grid">
-        <div class="card" th:each="puesto, iter : ${puestos}">
+        <div class="card" th:each="puesto : ${puestos}">
+            <h3 th:text="${puesto.empresa.nombre}">Nombre Empresa</h3>
+            <p class="card-title" th:text="${puesto.descripcion}">Puesto</p>
+            <p class="card-salary" th:text="'&#8353; ' + ${puesto.salario}">Salario</p>
 
-            <input type="checkbox" class="card-toggle"
-                   th:id="'toggle-' + ${iter.index}">
-
-            <div>
-                <h3 th:text="${puesto.empresa.nombre}">Nombre Empresa</h3>
-                <p class="card-title" th:text="${puesto.descripcion}">Puesto</p>
-                <p class="card-salary" th:text="'&#8353; ' + ${puesto.salario}">Salario</p>
-            </div>
-
-            <label th:for="'toggle-' + ${iter.index}" class="btn-card">
-                Mostrar mas
-            </label>
-
-            <div class="card-detail">
-                <h4 th:text="${puesto.descripcion}">Puesto</h4>
-                <ul>
+            <div class="card-requisitos">
+                <p>Requisitos</p>
+                <ul th:if="${puesto.caracteristicas != null and !puesto.caracteristicas.isEmpty()}">
                     <li th:each="pc : ${puesto.caracteristicas}"
-                        th:text="${pc.caracteristica.nombre} + ' (nivel ' + ${pc.nivelDeseado} + ')'">
-                        Caracteristica
+                        th:text="${pc.caracteristica.nombre} + ' — nivel ' + ${pc.nivelDeseado}">
                     </li>
                 </ul>
-                <p th:if="${puesto.caracteristicas == null || puesto.caracteristicas.isEmpty()}"
-                   style="font-size: 13px; color: #999;">
-                    Sin caracteristicas registradas
-                </p>
-                <label th:for="'toggle-' + ${iter.index}"
-                       style="display:block; margin-top:12px; cursor:pointer;
-                          color:#7ec8b8; font-size:13px; text-align:right;">
-                    Cerrar
-                </label>
+                <span class="card-sin-requisitos"
+                      th:if="${puesto.caracteristicas == null or puesto.caracteristicas.isEmpty()}">
+                Sin requisitos especificados
+            </span>
             </div>
         </div>
     </div>
