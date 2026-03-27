@@ -157,12 +157,10 @@ h2 {
     border: 2px solid #6aa89a;
     border-radius: 16px;
     padding: 24px;
-    position: relative;
     color: #2c2f3f;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 200px;
+    gap: 8px;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -172,97 +170,60 @@ h2 {
 }
 
 .card h3 {
-    font-size: 20px;
+    font-size: 18px;
     color: #2c2f3f;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
 }
 
 .card-title {
     font-size: 14px;
     font-weight: 500;
-    margin-bottom: 8px;
     color: #3a3d4e;
 }
 
 .card-salary {
     font-weight: 700;
     color: #2c2f3f;
-    font-size: 16px;
-    margin-bottom: 16px;
-}
-
-/* Checkbox oculto que actua como toggle */
-.card-toggle {
-    display: none;
-}
-
-/* Boton visible */
-.card .btn-card {
-    display: block;
-    width: fit-content;
-    margin-left: auto;
-    background-color: #3a3d4e;
-    color: #e0e0e0;
-    padding: 10px 24px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 500;
-    border: 2px solid transparent;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    user-select: none;
-}
-
-.card .btn-card:hover {
-    background-color: #2c2f3f;
-    color: #fff;
-    text-decoration: none;
-}
-
-/* El detalle se pone fixed para salir por encima de todo */
-.card-detail {
-    display: none;
-    position: fixed;
-    background: #3a3d4e;
-    border: 2px solid #7ec8b8;
-    border-radius: 12px;
-    padding: 16px;
-    z-index: 9999;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-    color: #e0e0e0;
-    width: 280px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-/* Cuando el checkbox esta marcado, mostrar el detalle */
-.card-toggle:checked ~ .card-detail {
-    display: block;
-}/*!!!!!!!!!!!!!!!!!!!
-
-/* Cambiar fondo del boton cuando esta abierto */
-.card-toggle:checked ~ .btn-card {
-    background-color: #555;
-}
-
-.card-detail h4 {
     font-size: 15px;
+}
+
+.card-requisitos {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #6aa89a;
+}
+
+.card-requisitos p {
+    font-size: 12px;
     font-weight: 600;
-    margin-bottom: 10px;
-    color: #7ec8b8;
+    color: #3a3d4e;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
-.card-detail ul {
-    list-style: disc;
-    padding-left: 20px;
+.card-requisitos ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-requisitos li {
     font-size: 13px;
-    color: #ccc;
+    color: #2c2f3f;
+    background: rgba(0,0,0,0.08);
+    border-radius: 6px;
+    padding: 4px 10px;
 }
 
-.card-detail li {
-    margin-bottom: 4px;
+.card-sin-requisitos {
+    font-size: 12px;
+    color: #3a3d4e;
+    font-style: italic;
 }
 
 /* ==================== TABLES ==================== */
