@@ -24,12 +24,12 @@
                     <td th:text="${puesto.descripcion}">Puesto</td>
                     <td th:text="${puesto.salario}">0</td>
                     <td>
-                        <span th:if="${puesto.activa}" class="badge-active">Si</span>
-                        <span th:unless="${puesto.activa}" class="badge-inactive">No</span>
+                        <span th:if="${puesto.activo}" class="badge-active">Si</span>
+                        <span th:unless="${puesto.activo}" class="badge-inactive">No</span>
                     </td>
                     <td>
                         <div class="btn-group" style="margin-top: 0;">
-                            <a th:if="${puesto.activa}"
+                            <a th:if="${puesto.activo}"
                                th:href="@{/empresa/puestos/desactivar/{id}(id=${puesto.id})}"
                                class="btn btn-warning">Desactivar</a>
                             <a th:href="@{/empresa/candidatos/buscar(puestoId=${puesto.id})}"
